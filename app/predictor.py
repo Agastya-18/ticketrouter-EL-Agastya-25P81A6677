@@ -1,8 +1,10 @@
+
 import json
 import time
 from pathlib import Path
 
 import torch
+import yaml
 
 from src.features import Featurizer
 from src.model import FastText, collate
@@ -12,13 +14,18 @@ class TicketPredictor:
 
     def __init__(self, model_dir=None):
         project_root = Path(__file__).resolve().parents[1]
+
         model_dir = Path(model_dir) if model_dir else project_root / "models"
 
-        with open(model_dir / "config.json", "r") as file:
-            self.config = json.load(file)
+        # Load configuration from config/runtime.yaml
+        config_path = project_root / "config" / "runtime.yaml"
+
+        with open(config_path, "r") as file:
+            self.config = yaml.safe_load(file)
 
         self.labels = self.config["labels"]
         self.model_version = self.config.get("mlflow_run_id", "unknown")
+
         self.featurizer = Featurizer.load(model_dir / "featurizer.json")
 
         self.model = FastText(
