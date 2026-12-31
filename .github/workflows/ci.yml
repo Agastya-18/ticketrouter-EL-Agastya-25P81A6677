@@ -120,6 +120,6 @@ jobs:
           context: .
           push: true
           tags: |
-            ghcr.io/Agastya-18/ticketrouter:latest
-            ghcr.io/Agastya-18/ticketrouter:${{ github.sha }}
+            ghcr.io/Agastya-18/ticket-router:latest
+            ghcr.io/Agastya-18/ticket-router:${{ github.sha }}
 
