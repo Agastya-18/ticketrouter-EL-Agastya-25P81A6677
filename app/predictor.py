@@ -18,7 +18,13 @@ class TicketPredictor:
         model_dir = Path(model_dir) if model_dir else project_root / "models"
 
         # Load configuration from config/runtime.yaml
+        import yaml
         config_path = project_root / "config" / "runtime.yaml"
+
+        with open(config_path, "r") as file:
+            runtime_config = yaml.safe_load(file)
+
+        model_config = project_root / runtime_config["model"]["config"]
 
         with open(config_path, "r") as file:
             self.config = yaml.safe_load(file)
